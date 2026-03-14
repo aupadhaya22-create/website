@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alokya Upadhaya — Data & Business Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F4;
+    --warm-white: #FFFFFF;
+    --ink: #1C1917;
+    --ink-muted: #57534E;
+    --ink-light: #A8A29E;
+    --accent: #2563A8;
+    --accent-soft: #EBF3FD;
+    --accent-mid: #BFDBFE;
+    --sage: #4A7C59;
+    --sage-soft: #EDF4EF;
+    --border: rgba(28,25,23,0.10);
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,248,244,0.93);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--ink-muted);
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 920px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 5.5rem 0; }
+
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 2.75rem;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 58px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+    padding: 5px 13px; border-radius: 100px;
+    margin-bottom: 1.75rem;
+    width: fit-content;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  .hero-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 7vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 16px; color: var(--ink-muted);
+    max-width: 580px; line-height: 1.75; margin-bottom: 2rem;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+  .chip {
+    font-size: 12px; font-weight: 400; padding: 5px 13px;
+    border-radius: 100px; border: 1px solid var(--border);
+    background: var(--warm-white); color: var(--ink-muted);
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; padding: 11px 24px;
+    background: var(--accent); color: #fff;
+    font-size: 14px; font-weight: 500; border-radius: 8px;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block; padding: 11px 24px;
+    background: transparent; color: var(--ink);
+    font-size: 14px; font-weight: 500; border-radius: 8px;
+    text-decoration: none; border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--ink-muted); transform: translateY(-1px); }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    border: none; border-top: 1px solid var(--border);
+    max-width: 920px; margin: 0 auto;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: start; }
+  .about-text { font-size: 15px; color: var(--ink-muted); line-height: 1.85; }
+  .about-text p + p { margin-top: 1.1rem; }
+  .about-stats { display: flex; flex-direction: column; gap: 14px; }
+  .stat-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.35rem 1.5rem;
+  }
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px; color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: 13px; color: var(--ink-muted); margin-top: 5px; line-height: 1.4; }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 3px; }
+  .exp-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--warm-white);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .exp-item:hover { border-color: var(--accent-mid); }
+  .exp-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer; gap: 1rem; user-select: none;
+  }
+  .exp-left { display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 0; }
+  .exp-logo {
+    width: 42px; height: 42px; border-radius: 9px;
+    background: var(--accent-soft); border: 1px solid var(--accent-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; color: var(--accent);
+    flex-shrink: 0; font-family: 'DM Serif Display', serif;
+    letter-spacing: -0.3px;
+  }
+  .exp-meta { min-width: 0; }
+  .exp-role { font-weight: 500; font-size: 14px; color: var(--ink); }
+  .exp-company { font-size: 13px; color: var(--ink-muted); margin-top: 1px; }
+  .exp-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .exp-date { font-size: 12px; color: var(--ink-light); white-space: nowrap; }
+  .exp-chevron {
+    width: 18px; height: 18px; color: var(--ink-light);
+    transition: transform 0.28s ease; flex-shrink: 0;
+  }
+  .exp-item.open .exp-chevron { transform: rotate(180deg); }
+  .exp-divider { height: 1px; background: var(--border); margin: 0 1.5rem; }
+  .exp-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.38s ease, padding 0.2s;
+    padding: 0 1.5rem;
+  }
+  .exp-item.open .exp-body { max-height: 480px; padding: 1.1rem 1.5rem 1.4rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .exp-bullets li {
+    font-size: 13.5px; color: var(--ink-muted); line-height: 1.65;
+    padding-left: 1.1rem; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '';
+    position: absolute; left: 0; top: 8px;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .project-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent-mid); transform: translateY(-2px); }
+  .project-icon {
+    width: 42px; height: 42px; border-radius: 9px;
+    background: var(--sage-soft); border: 1px solid rgba(74,124,89,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.1rem;
+  }
+  .project-title { font-weight: 500; font-size: 15px; color: var(--ink); margin-bottom: 7px; line-height: 1.4; }
+  .project-desc { font-size: 13.5px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 1.1rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 500; padding: 3px 10px;
+    border-radius: 100px; background: var(--accent-soft);
+    color: var(--accent); letter-spacing: 0.02em;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .skill-group {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.35rem;
+  }
+  .skill-group-title {
+    font-weight: 500; font-size: 13px; color: var(--ink);
+    margin-bottom: 10px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    font-size: 12px; padding: 4px 11px;
+    border-radius: 100px; background: var(--cream);
+    color: var(--ink-muted); border: 1px solid var(--border);
+  }
+
+  /* ── CONTACT ── */
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+  .contact-intro { color: var(--ink-muted); font-size: 15px; line-height: 1.8; }
+  .contact-intro p + p { margin-top: 1rem; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 1.5rem; font-size: 14px; color: var(--ink-muted);
+  }
+  .contact-detail a { color: var(--accent); text-decoration: none; }
+  .contact-detail a:hover { text-decoration: underline; }
+  .contact-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--accent-soft); border: 1px solid var(--accent-mid);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 12px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field label {
+    font-size: 12px; font-weight: 500; color: var(--ink-muted);
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .form-field input, .form-field textarea {
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: var(--warm-white);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: none;
+  }
+  .form-field input:focus, .form-field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,168,0.1);
+  }
+  .form-submit {
+    align-self: flex-start;
+    padding: 11px 26px;
+    background: var(--accent); color: #fff;
+    font-size: 14px; font-weight: 500; border-radius: 8px;
+    border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 4px;
+  }
+  .form-submit:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .form-success {
+    display: none;
+    padding: 12px 16px;
+    background: #EDF4EF; border: 1px solid rgba(74,124,89,0.25);
+    border-radius: 8px; font-size: 14px; color: var(--sage);
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-light);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { gap: 1.1rem; }
+    .nav-links a { font-size: 12px; }
+    .container { padding: 0 1.25rem; }
+    section { padding: 4rem 0; }
+    .about-grid,
+    .projects-grid,
+    .skills-grid,
+    .contact-layout,
+    .form-row { grid-template-columns: 1fr; }
+    .hero-headline { letter-spacing: -0.8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-name">Alokya Upadhaya</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Open to opportunities
+    </div>
+    <h1 class="hero-headline">
+      Turning data into<br><em>decisions that matter.</em>
+    </h1>
+    <p class="hero-sub">
+      Graduate student in Business Analytics with 4+ years driving operational strategy, data analysis, and consulting across global organizations. Based in New York.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">SQL &amp; Python</span>
+      <span class="chip">Power BI &amp; Tableau</span>
+      <span class="chip">Business Analysis</span>
+      <span class="chip">Higher Education Research</span>
+      <span class="chip">Agile / JIRA</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#experience" class="btn-outline">View experience</a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Analyst, strategist,<br>problem solver.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a graduate student pursuing an M.S. in Business Analytics at St. Francis College, with a background spanning consulting at Deloitte, academic research at Stevens Institute of Technology, and hands-on data work across multiple industries.</p>
+        <p>I specialize in translating complex datasets into clear insights — whether that's building KPI dashboards, validating data pipelines, or analyzing higher education research models. I believe good analysis should lead directly to better decisions.</p>
+        <p>Outside of work, I'm passionate about applying data-driven thinking to real operational challenges and building scalable frameworks that teams can grow with.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">4+</div>
+          <div class="stat-label">Years of experience in data &amp; business analysis</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Major consulting engagements led end-to-end</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">40%</div>
+          <div class="stat-label">Average efficiency improvement across key projects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Where I've done<br>my best work.</h2>
+    <div class="exp-list">
+
+      <div class="exp-item open">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-left">
+            <div class="exp-logo">Sy</div>
+            <div class="exp-meta">
+              <div class="exp-role">Business Analyst</div>
+              <div class="exp-company">Symtrax</div>
+            </div>
+          </div>
+          <div class="exp-right">
+            <span class="exp-date">Oct 2025 – Present</span>
+            <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="exp-divider"></div>
+        <div class="exp-body">
+          <ul class="exp-bullets">
+            <li>Owned end-to-end financial KPI reporting for 5+ client engagements — applying data quality checks and validation techniques that cut dashboard error rates by 20% with zero missed leadership deadlines.</li>
+            <li>Gathered business requirements and led UAT coordination across Agile cycles, documenting processes and communicating with stakeholders to drive a 30% increase in project approval rates.</li>
+            <li>Designed and automated KPI reporting pipelines using QlikView, Excel, and Azure — increasing operational efficiency by 35% and improving data reliability to boost dashboard adoption by 25%.</li>
+            <li>Produced 15+ executive-ready presentations and reports per quarter, contributing to 100% client retention across all assigned accounts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-left">
+            <div class="exp-logo">St</div>
+            <div class="exp-meta">
+              <div class="exp-role">Research Data Analyst</div>
+              <div class="exp-company">Stevens Institute of Technology</div>
+            </div>
+          </div>
+          <div class="exp-right">
+            <span class="exp-date">May – Aug 2025</span>
+            <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="exp-divider"></div>
+        <div class="exp-body">
+          <ul class="exp-bullets">
+            <li>Collected, processed, and structured 50+ higher education corporate governance case studies using Python (pandas) and Excel — reducing data preparation time by 40%.</li>
+            <li>Delivered statistical analysis on board structure and executive accountability across 10+ research models using R, SPSS, and Excel.</li>
+            <li>Built governance assessment dashboards in Looker backed by Oracle and SQL, eliminating 8+ hours per week of manual tracking for the research team.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-left">
+            <div class="exp-logo">De</div>
+            <div class="exp-meta">
+              <div class="exp-role">Analyst → Associate Analyst</div>
+              <div class="exp-company">Deloitte Tohmatsu</div>
+            </div>
+          </div>
+          <div class="exp-right">
+            <span class="exp-date">Nov 2022 – Jan 2025</span>
+            <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="exp-divider"></div>
+        <div class="exp-body">
+          <ul class="exp-bullets">
+            <li>Promoted to Analyst within 2 years — led business analysis for 3+ client engagements, improving process turnaround time by 25% with zero compliance findings.</li>
+            <li>Built SQL and Power Query reporting models integrating SAP data, eliminating 3 manual handoffs per cycle and accelerating decision-making by 30%.</li>
+            <li>Developed financial forecasting and stakeholder reports in Tableau and Dynamics 365 — improving forecast accuracy by 18% and freeing up 12% of misallocated budget.</li>
+            <li>Produced change management documentation for global teams across 3 regions, reducing stakeholder onboarding time by 20%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-left">
+            <div class="exp-logo">Ms</div>
+            <div class="exp-meta">
+              <div class="exp-role">Business Analyst Trainee</div>
+              <div class="exp-company">Meta Systems</div>
+            </div>
+          </div>
+          <div class="exp-right">
+            <span class="exp-date">Mar 2021 – Oct 2022</span>
+            <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="exp-divider"></div>
+        <div class="exp-body">
+          <ul class="exp-bullets">
+            <li>Diagnosed a 12% data variance in operational logs using SQL and Excel — findings report adopted as the team's standard QA template.</li>
+            <li>Mapped 100+ requirement flows using Python and MySQL, identifying a critical dependency that prevented a downstream system failure across 3 production workflows.</li>
+            <li>Managed sprint backlog across a 6-person team in JIRA and Confluence — improving definition-of-done compliance by 25% and reducing rework by 15%.</li>
+            <li>Caught 2 critical metadata mismatches before production release — created a pre-deployment checklist that reduced future release errors by 30%.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">Things I've built<br>and shipped.</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A7C59" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+        <a href="https://github.com/aupadhaya22-create/ecommerce-creator-ops" target="_blank" class="project-title" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent-mid);">E-Commerce Creator Operations &amp; Workflow Automation</a>
+        <div class="project-desc">Assessed a simulated e-commerce creator workflow — identified bottlenecks across fulfillment stages and built cross-functional frameworks that achieved 15% faster cycle times across reporting and approval stages.</div>
+        <div class="project-tags">
+          <span class="tag">MS Visio</span>
+          <span class="tag">Power Automate</span>
+          <span class="tag">Excel</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A7C59" stroke-width="1.5">
+            <path d="M3 3v18h18"/>
+            <path d="M7 16l4-4 4 4 4-6"/>
+          </svg>
+        </div>
+        <a href="https://github.com/aupadhaya22-create/financial-risk-model" target="_blank" class="project-title" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent-mid);">Financial Risk Modeling &amp; KPI Optimization</a>
+        <div class="project-desc">Designed a financial risk model to evaluate portfolio performance and identify underperforming assets — improving risk prediction accuracy by 20% and guiding strategic investment decisions with clear visualizations.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">NumPy / Pandas</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Power BI</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Skills</p>
+    <h2 class="section-title">My toolkit.</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="skill-group-title">Data Analysis &amp; Visualization</div>
+        <div class="skill-pills">
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Python (pandas, NumPy)</span>
+          <span class="skill-pill">Excel (Advanced)</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Tableau</span>
+          <span class="skill-pill">QlikView</span>
+          <span class="skill-pill">Looker</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Business &amp; Requirements Analysis</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Requirement Gathering</span>
+          <span class="skill-pill">BRD / FRD Drafting</span>
+          <span class="skill-pill">Process Mapping</span>
+          <span class="skill-pill">UAT Coordination</span>
+          <span class="skill-pill">Stakeholder Reporting</span>
+          <span class="skill-pill">SWOT Analysis</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Statistical &amp; Analytical Methods</div>
+        <div class="skill-pills">
+          <span class="skill-pill">R</span>
+          <span class="skill-pill">SPSS</span>
+          <span class="skill-pill">Financial Modeling</span>
+          <span class="skill-pill">Data Profiling &amp; EDA</span>
+          <span class="skill-pill">KPI Dashboards</span>
+          <span class="skill-pill">Data Quality Validation</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Databases, Cloud &amp; Automation</div>
+        <div class="skill-pills">
+          <span class="skill-pill">PostgreSQL</span>
+          <span class="skill-pill">MySQL</span>
+          <span class="skill-pill">Oracle</span>
+          <span class="skill-pill">AWS S3 / Lambda</span>
+          <span class="skill-pill">Azure</span>
+          <span class="skill-pill">Power Automate</span>
+          <span class="skill-pill">JIRA</span>
+          <span class="skill-pill">SAP</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Let's work together.</h2>
+    <div class="contact-layout">
+
+      <div class="contact-intro">
+        <p>I'm currently open to internship and full-time opportunities in data analysis, business analysis, and consulting — especially roles in the higher education or public sector.</p>
+        <p>Whether you have a role in mind or just want to connect, feel free to reach out.</p>
+
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563A8" stroke-width="1.8">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <a href="mailto:aupadhaya22@gmail.com">aupadhaya22@gmail.com</a>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563A8" stroke-width="1.8">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+            </svg>
+          </div>
+          (551) 346-0773
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563A8" stroke-width="1.8">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+              <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+            </svg>
+          </div>
+          <a href="https://www.linkedin.com/in/alokya-updhaya-37a0571a2" target="_blank">LinkedIn Profile</a>
+        </div>
+      </div>
+
+      <div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-field">
+              <label>First name</label>
+              <input type="text" placeholder="Jane" required>
+            </div>
+            <div class="form-field">
+              <label>Last name</label>
+              <input type="text" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-field">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell me about the opportunity or what you'd like to discuss..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send message</button>
+          <div class="form-success" id="form-success">Message sent! I'll get back to you soon.</div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built by Alokya Upadhaya &nbsp;·&nbsp; <a href="mailto:aupadhaya22@gmail.com">aupadhaya22@gmail.com</a></p>
+</footer>
+
+<script>
+  function toggleExp(header) {
+    const item = header.closest('.exp-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.exp-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const success = document.getElementById('form-success');
+    success.style.display = 'block';
+    e.target.querySelector('.form-submit').style.display = 'none';
+    e.target.reset();
+  }
+
+  // Smooth fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .skill-group, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
